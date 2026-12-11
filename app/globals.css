@@ -1,8 +1,8 @@
 :root {
   --bg: #F4F6F7; --ink: #17212B; --muted: #566674; --rule: #D8DFE4;
   --accent: #0A7480; --code: #E6ECEF; --link: #0A6470;
-  --sans: var(--font-sans), system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "IBM Plex Sans", system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0D1722; --ink: #DCE6EE; --muted: #93A6B6; --rule: #213243; --accent: #55D3DE; --code: #15263A; --link: #6FD9E3; }
