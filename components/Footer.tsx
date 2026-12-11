@@ -24,5 +24,3 @@ export default function Footer({ lang }: { lang: Lang }) {
     </footer>
   );
 }
-
-//A Next.js version by Piyushify
