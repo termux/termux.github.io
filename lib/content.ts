@@ -14,6 +14,7 @@ import i18n from "@/content/data/i18n.json";
 export const SITE = "https://termux.dev";
 export const LANGS = ["en", "cn"] as const;
 export type Lang = (typeof LANGS)[number];
+export const hrefLang = (l: Lang) => (l === "cn" ? "zh-CN" : "en");
 export const isLang = (v: string): v is Lang => (LANGS as readonly string[]).includes(v);
 export const CATEGORIES = ["general", "apps", "packages", "security"] as const;
 
@@ -72,7 +73,12 @@ function excerptOf(md: string) {
   return plain.length > 200 ? plain.slice(0, 197).trimEnd() + "..." : plain;
 }
 
+// Markdown files are read once per build process, not once per page.
+const postCache = new Map<Lang, Post[]>();
+
 export function getPosts(lang: Lang): Post[] {
+  const cached = postCache.get(lang);
+  if (cached) return cached;
   const dir = path.join(ROOT, "posts", lang);
   if (!fs.existsSync(dir)) return [];
   const out: Post[] = [];
@@ -93,7 +99,9 @@ export function getPosts(lang: Lang): Post[] {
       });
     }
   }
-  return out.sort((a, b) => b.date.localeCompare(a.date));
+  out.sort((a, b) => b.date.localeCompare(a.date));
+  postCache.set(lang, out);
+  return out;
 }
 
 export const postHref = (p: Post) =>
@@ -122,7 +130,9 @@ export const pageHref = (lang: Lang, slug: string) => `/${pageExists(lang, slug)
 
 /** For every page/post path (without language prefix): where its translations live.
  *  Posts are matched through their `page_ref` front matter (like the Jekyll site), pages by file name. */
+let translationsCache: Record<string, Record<string, string>> | undefined;
 export function translations(): Record<string, Record<string, string>> {
+  if (translationsCache) return translationsCache;
   const map: Record<string, Record<string, string>> = {};
   const groups = new Map<string, Record<string, string>>();
   for (const l of LANGS) {
@@ -141,5 +151,18 @@ export function translations(): Record<string, Record<string, string>> {
       g[l] = slug;
     }
   }
+  translationsCache = map;
   return map;
+}
+
+/** hreflang alternates for a path without its language prefix ("" = home).
+ *  Only languages that really have the page are listed; English is the x-default. */
+export function languageAlternates(rest: string): Record<string, string> {
+  const group = translations()[rest] ?? Object.fromEntries(LANGS.map((l) => [l, rest]));
+  const out: Record<string, string> = {};
+  for (const l of LANGS) {
+    if (group[l] !== undefined) out[hrefLang(l)] = `/${l}${group[l] ? "/" + group[l] : ""}`;
+  }
+  if (out.en) out["x-default"] = out.en;
+  return out;
 }

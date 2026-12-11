@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostList from "@/components/PostList";
-import { CATEGORIES, catLabel, getPosts, isLang, postsTitle, t } from "@/lib/content";
+import { CATEGORIES, catLabel, getPosts, isLang, languageAlternates, postsTitle, t } from "@/lib/content";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return { title: isLang(lang) ? postsTitle(lang) : "Posts", alternates: { canonical: `/${lang}/posts` } };
+  return { title: isLang(lang) ? postsTitle(lang) : "Posts", alternates: { canonical: `/${lang}/posts`, languages: languageAlternates("posts") } };
 }
 
 export default async function Posts({ params }: { params: Promise<{ lang: string }> }) {

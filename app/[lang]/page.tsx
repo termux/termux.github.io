@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import PhoneSlider from "@/components/PhoneSlider";
-import { isLang, t } from "@/lib/content";
+import { isLang, languageAlternates, t } from "@/lib/content";
 
 const SHOTS = ["htop", "vim-main", "hello", "weechat-with-keyboard"].map((n) => `/assets/globals/home/${n}_framed.png`);
 
@@ -11,7 +11,9 @@ const SPONSORS = [
   { name: "Cloudflare", href: "https://www.cloudflare.com", img: "/assets/sponsors/cloudflare.png" },
 ];
 
-export const generateMetadata = async ({ params }: { params: Promise<{ lang: string }> }) => ({ alternates: { canonical: `/${(await params).lang}` } });
+export const generateMetadata = async ({ params }: { params: Promise<{ lang: string }> }) => ({
+  alternates: { canonical: `/${(await params).lang}`, languages: languageAlternates("") },
+});
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

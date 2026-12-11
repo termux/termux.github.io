@@ -4,6 +4,22 @@
 import fs from "node:fs";
 import path from "node:path";
 
+// The root layout renders <html lang="en">; give the Chinese pages the right language.
+function setFileLang(file, lang) {
+  const s = fs.readFileSync(file, "utf8");
+  const r = s.replace('<html lang="en"', `<html lang="${lang}"`);
+  if (r !== s) fs.writeFileSync(file, r);
+}
+function setLang(dir, lang) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) setLang(p, lang);
+    else if (e.name.endsWith(".html")) setFileLang(p, lang);
+  }
+}
+if (fs.existsSync("out/cn")) setLang("out/cn", "zh-CN");
+if (fs.existsSync("out/cn.html")) setFileLang("out/cn.html", "zh-CN"); // the /cn home page
+
 function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);

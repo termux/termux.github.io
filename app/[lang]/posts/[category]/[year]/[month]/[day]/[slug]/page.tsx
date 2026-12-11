@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LANGS, formatDate, getPosts, isLang, render } from "@/lib/content";
+import { LANGS, formatDate, getPosts, isLang, languageAlternates, postHref, render } from "@/lib/content";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -16,7 +16,7 @@ const find = (p: Params) =>
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const post = find(await params);
   return post ? { title: post.title, description: post.excerpt, openGraph: { type: "article", publishedTime: post.date },
-    alternates: { canonical: `/${post.lang}/posts/${post.category}/${post.year}/${post.month}/${post.day}/${post.slug}` } } : {};
+    alternates: { canonical: postHref(post), languages: languageAlternates(postHref(post).split("/").slice(2).join("/")) } } : {};
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
