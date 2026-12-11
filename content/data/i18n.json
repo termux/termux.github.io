@@ -1,0 +1,124 @@
+{
+ "en": {
+  "home": {
+   "intro": "Termux is an <strong>Android terminal emulator and Linux environment app</strong> that works directly with no rooting or setup required. A minimal base system is installed automatically - additional packages are available using the APT package manager.",
+   "features": {
+    "secure": {
+     "title": "Secure.",
+     "description": "Access remote servers using the ssh client from OpenSSH. Termux combines standard packages with accurate terminal emulation in a beautiful open source solution."
+    },
+    "feature_packed": {
+     "title": "Feature packed.",
+     "description": "Take your pick between Bash, fish or Zsh and nano, Emacs or Vim. Grep through your SMS inbox. Access API endpoints with curl and use rsync to store backups of your contact list on a remote server."
+    },
+    "customizable": {
+     "title": "Customizable.",
+     "description": "Install what you want through the APT package management system known from Debian and Ubuntu GNU/Linux. Why not start with installing Git and syncing your dotfiles?"
+    },
+    "explorable": {
+     "title": "Explorable.",
+     "description": "Have you ever sat on a bus and wondered exactly which arguments tar accepts? Packages available in Termux are the same as those on Mac and Linux - install man pages on your phone and read them in one session while experimenting with them in another."
+    },
+    "portable": {
+     "title": "Portable - With batteries included.",
+     "description": "Can you imagine a more powerful yet elegant pocket calculator than a readline-powered Python console? Up-to-date versions of Perl, Python, Ruby and Node.js are all available."
+    },
+    "scalable": {
+     "title": "Ready to scale up.",
+     "description": "Connect a Bluetooth keyboard and hook up your device to an external display if you need to - Termux supports keyboard shortcuts and has full mouse support."
+    },
+    "tinkerable": {
+     "title": "Tinkerable.",
+     "description": "Develop by compiling Go, Rust, Swift, or C files with Clang and build your own projects with CMake and pkg-config. Both lldb/GDB and strace are available if you get stuck and need to debug."
+    }
+   }
+  },
+  "nav": {
+   "docs": "Docs",
+   "posts": "Posts",
+   "packages": "Packages",
+   "donate": "Donate",
+   "security": "Security",
+   "privacy_policy": "Privacy Policy",
+   "description": "Terminal emulator and Linux environment for Android.",
+   "site_source": "Site Source"
+  },
+  "posts": {
+   "apps": "Apps",
+   "general": "General",
+   "packages": "Packages",
+   "security": "Security",
+   "apps_posts": "Apps Posts",
+   "general_posts": "General Posts",
+   "packages_posts": "Packages Posts",
+   "security_posts": "Security Posts",
+   "subscribe_to_rss_feed": "Subscribe to RSS feed"
+  }
+ },
+ "cn": {
+  "home": {
+   "intro": "Termux是一个<strong>适用于 Android 的终端模拟器，其环境类似于 Linux 环境</strong>。 无需Root或设置即可使用。 Termux 会自动进行最小安装 - 使用 APT 包管理器即可获得其他软件包。",
+   "features": {
+    "secure": {
+     "title": "安全性",
+     "description": "使用来自 OpenSSH 的 ssh 客户端访问远程服务器。 Termux 将标准的软件包与仿真终端结合在一个完美的开源解决方案中。"
+    },
+    "feature_packed": {
+     "title": "功能丰富",
+     "description": "你可以在 bash、fish 或 zsh 和 nano、Emacs 或 Vim 之间选择。 通过 Grep 搜索您的短信收件箱。  使用 curl 访问 API 并使用 rsync 将联系人列表的备份存储在您的远程服务器上。"
+    },
+    "customizable": {
+     "title": "可玩性",
+     "description": "通过 Debian 和 Ubuntu GNU/Linux  等从已知的 APT 包管理器中安装您所想要的。  为什么不从安装 Git 并同步您的文件开始呢？"
+    },
+    "explorable": {
+     "title": "可探索",
+     "description": "你有没有坐在公共汽车上想知道 tar 到底接受了哪些参数？  Termux 中可用的软件包与 Mac 和 Linux 上的软件包相同 - 在您的手机上安装手册页并在一个会话中阅读它们， 同时在另一个会话中进行试验。"
+    },
+    "portable": {
+     "title": "便携式 - 包括电池",
+     "description": "你能想象一个比 readline 驱动的 Python 控制台更强大、更优雅的袖珍计算器吗？ Perl、Python、Ruby 和 Node.js 的最新版本均可用。"
+    },
+    "scalable": {
+     "title": "准备扩大规模",
+     "description": "如果需要， 连接蓝牙键盘并将您的设备连接到外部显示器 - Termux 支持键盘快捷键并具有完整的鼠标支持。"
+    },
+    "tinkerable": {
+     "title": "可修补",
+     "description": "通过使用 Clang 编译 Go、Rust、Swift 或 C 文件进行开发， 并使用 CMake 和 pkg-config 构建您自己的项目。  如果遇到困难需要调试，lldb/GDB 和 strace 都可以使用。"
+    }
+   }
+  },
+  "nav": {
+   "docs": "文档",
+   "posts": "文章",
+   "packages": "软件包",
+   "donate": "捐赠",
+   "security": "安全",
+   "privacy_policy": "隐私政策",
+   "description": "适用于 Android 的终端模拟器和 Linux 环境。",
+   "site_source": "站点源码"
+  },
+  "posts": {
+   "apps": "应用",
+   "general": "常规",
+   "packages": "包",
+   "security": "安全",
+   "apps_posts": "关于应用的文章",
+   "general_posts": "常规文章",
+   "packages_posts": "关于软件包的文章",
+   "security_posts": "安全类文章",
+   "subscribe_to_rss_feed": "订阅RSS源"
+  }
+ },
+ "languages": {
+  "en": {
+   "name_english": "English",
+   "name_native": "English"
+  },
+  "cn": {
+   "name_english": "Chinese",
+   "name_native": "中文"
+  }
+ }
+}

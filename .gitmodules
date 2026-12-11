@@ -1,3 +1,0 @@
-[submodule "_apps/termux-app"]
-	path = _submodules/termux-app
-	url = https://github.com/termux/termux-app

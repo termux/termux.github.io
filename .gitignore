@@ -1,4 +1,5 @@
-_site
-.sass-cache
-.jekyll-metadata
-_submodules/termux-app/*
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
